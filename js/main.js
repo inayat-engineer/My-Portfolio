@@ -77,7 +77,7 @@
   }
 
   /* ---------- typed roles ---------- */
-  const roles = ['Python Developer', 'Systems Engineer', 'Network Security Enthusiast', 'Full-Stack Builder', 'AI / ML Learner'];
+  const roles = ['Python Developer', 'Systems Engineer', 'Network Security Enthusiast', 'Full-Stack Builder', 'AR / VR Builder', 'AI / ML Learner'];
   function startTyping() {
     const el = $('#typed');
     if (reduceMotion) { el.textContent = roles[0]; return; }
@@ -137,10 +137,35 @@
     }, { passive: true });
   }
 
+  /* ---------- Ilm AR spotlight gallery ---------- */
+  (() => {
+    const img = $('#spot-img'), cap = $('#spot-cap');
+    const btns = $$('.spot-thumbs button');
+    if (!img || !btns.length) return;
+    let idx = 0, timer = null, userTook = false;
+    const show = i => {
+      if (i === idx) return;
+      idx = i;
+      const b = btns[i];
+      btns.forEach(x => x.classList.toggle('active', x === b));
+      img.classList.add('fade');
+      const next = new Image();
+      next.onload = () => { img.src = b.dataset.src; img.alt = b.getAttribute('aria-label'); cap.textContent = b.dataset.cap; img.classList.remove('fade'); };
+      next.src = b.dataset.src;
+    };
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => { userTook = true; stop(); show(i); });
+      b.addEventListener('pointerenter', () => { if (canHover) { userTook = true; stop(); show(i); } });
+    });
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => { if (!timer && !userTook && !reduceMotion) timer = setInterval(() => show((idx + 1) % btns.length), 3200); };
+    new IntersectionObserver(([e]) => e.isIntersecting ? start() : stop(), { threshold: 0.35 }).observe($('#ilm-ar'));
+  })();
+
   /* ---------- 3D skill sphere ---------- */
   const words = ['Python', 'FastAPI', 'Flask', 'React', 'JavaScript', 'SQL', 'C++', 'Docker', 'Linux', 'Git',
     'MySQL', 'SQLite', 'Pandas', 'NumPy', 'TensorFlow', 'Streamlit', 'Chart.js', 'Wireshark', 'Pyshark',
-    'TCP/IP', 'IDS', 'JWT', 'REST APIs', 'HTML/CSS', 'Bootstrap', 'Leaflet.js', 'Matplotlib', 'GitHub'];
+    'TCP/IP', 'IDS', 'JWT', 'REST APIs', 'HTML/CSS', 'Bootstrap', 'Leaflet.js', 'Matplotlib', 'GitHub', 'three.js', 'WebXR', 'Vite'];
   const sphere = $('#tag-sphere');
   const tags = words.map((w, i) => {
     const s = document.createElement('span');
