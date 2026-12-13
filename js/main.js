@@ -137,10 +137,10 @@
     }, { passive: true });
   }
 
-  /* ---------- Ilm AR spotlight gallery ---------- */
-  (() => {
-    const img = $('#spot-img'), cap = $('#spot-cap');
-    const btns = $$('.spot-thumbs button');
+  /* ---------- spotlight galleries ---------- */
+  $$('.spotlight').forEach(card => {
+    const img = $('.spot-img', card), cap = $('.spot-caption', card);
+    const btns = $$('.spot-thumbs button', card);
     if (!img || !btns.length) return;
     let idx = 0, timer = null, userTook = false;
     const show = i => {
@@ -153,14 +153,14 @@
       next.onload = () => { img.src = b.dataset.src; img.alt = b.getAttribute('aria-label'); cap.textContent = b.dataset.cap; img.classList.remove('fade'); };
       next.src = b.dataset.src;
     };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => { if (!timer && !userTook && !reduceMotion) timer = setInterval(() => show((idx + 1) % btns.length), 3200); };
     btns.forEach((b, i) => {
       b.addEventListener('click', () => { userTook = true; stop(); show(i); });
       b.addEventListener('pointerenter', () => { if (canHover) { userTook = true; stop(); show(i); } });
     });
-    const stop = () => { clearInterval(timer); timer = null; };
-    const start = () => { if (!timer && !userTook && !reduceMotion) timer = setInterval(() => show((idx + 1) % btns.length), 3200); };
-    new IntersectionObserver(([e]) => e.isIntersecting ? start() : stop(), { threshold: 0.35 }).observe($('#ilm-ar'));
-  })();
+    new IntersectionObserver(([e]) => e.isIntersecting ? start() : stop(), { threshold: 0.35 }).observe(card);
+  });
 
   /* ---------- 3D skill sphere ---------- */
   const words = ['Python', 'FastAPI', 'Flask', 'React', 'JavaScript', 'SQL', 'C++', 'Docker', 'Linux', 'Git',

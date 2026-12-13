@@ -128,7 +128,7 @@
           <ol class="timeline reveal">
             <li><span class="t-dot"></span><div><b>Catch_VR Ambassador Intern</b><small>MUET AR/VR Lab · Built Ilm AR · three.js · WebXR · 2026</small></div></li>
             <li><span class="t-dot"></span><div><b>ML / Deep Learning Program</b><small>MUET · Govt. of Sindh · 6 months · in progress</small></div></li>
-            <li><span class="t-dot"></span><div><b>Full-Stack Intern, Indus Tech</b><small>Built LeaveOps · React · FastAPI · MySQL · Docker · 2026</small></div></li>
+            <li><span class="t-dot"></span><div><b>Full-Stack Intern, Indus Tech</b><small>Built LeaveOps · leave, attendance &amp; audit · React · FastAPI · Docker · 2026</small></div></li>
             <li><span class="t-dot"></span><div><b>Python Intern, Smart Trainers</b><small>Jan – Feb 2026 · CLI tools &amp; chatbots</small></div></li>
             <li><span class="t-dot"></span><div><b>B.E. Computer Systems Engineering</b><small>MUET, Jamshoro · Graduating 2027</small></div></li>
           </ol>
@@ -188,8 +188,8 @@
                 <span class="live"><span class="pulse-dot"></span> LIVE</span>
               </div>
               <div class="spot-screen">
-                <img id="spot-img" src="assets/ilm-ar/hero.webp" alt="Ilm AR landing page with a real-time 3D Earth" width="1600" height="900">
-                <p class="spot-caption mono" id="spot-cap">Landing · real-time 3D Earth</p>
+                <img class="spot-img" src="assets/ilm-ar/hero.webp" alt="Ilm AR landing page with a real-time 3D Earth" width="1600" height="900">
+                <p class="spot-caption mono">Landing · real-time 3D Earth</p>
               </div>
             </div>
             <div class="spot-thumbs" aria-label="Ilm AR screenshots">
@@ -226,18 +226,53 @@
           </div>
         </article>
 
-        <div class="projects">
-          <article class="card tilt reveal" style="--accent:#f43f5e">
-            <div class="card-media"><img src="assets/leaveops.jpg" alt="LeaveOps dashboard" loading="lazy"></div>
-            <div class="card-body">
-              <span class="tag mono">Full-Stack · Internship · 2026</span>
-              <h3>LeaveOps — Employee Leave Management</h3>
-              <p>Built during my internship at Indus Tech. Invite-only onboarding, role-based access enforced at the backend and a leave approval workflow with real balance tracking. I audited my own code and fixed 12 vulnerabilities, including moving JWTs to httpOnly cookies, hardening rate limits and adding IDOR protection.</p>
-              <ul class="chips sm"><li>React</li><li>FastAPI</li><li>MySQL</li><li>Docker</li><li>JWT Auth</li></ul>
-              <a class="card-link" href="https://github.com/inayat-engineer/Employee-leave-Management-System" target="_blank" rel="noopener">View Code <i class="fab fa-github"></i></a>
+        <article class="spotlight flip reveal" id="leaveops" style="--accent:#a78bfa">
+          <div class="spot-stage">
+            <div class="spot-window">
+              <div class="spot-chrome mono">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="url"><i class="fa-solid fa-lock"></i> LeaveOps · HR Command Center</span>
+                <span class="live v2"><i class="fa-solid fa-code-branch"></i> PHASE 2</span>
+              </div>
+              <div class="spot-screen">
+                <img class="spot-img" src="assets/leaveops/login.webp" alt="Login page" width="1440" height="900" loading="lazy">
+                <p class="spot-caption mono">Sign-in · 3D WebGL scene, invite-only accounts</p>
+              </div>
             </div>
-          </article>
+            <div class="spot-thumbs n7" aria-label="LeaveOps screenshots">
+              <button class="active" data-src="assets/leaveops/login.webp" data-cap="Sign-in · 3D WebGL scene, invite-only accounts" aria-label="Login page"><img src="assets/leaveops/login.webp" alt="" loading="lazy"></button>
+              <button data-src="assets/leaveops/dashboard.webp" data-cap="HR dashboard · live stats and 3D monthly chart" aria-label="HR dashboard"><img src="assets/leaveops/dashboard.webp" alt="" loading="lazy"></button>
+              <button data-src="assets/leaveops/attendance.webp" data-cap="Attendance · server-time punch in / out" aria-label="Attendance page"><img src="assets/leaveops/attendance.webp" alt="" loading="lazy"></button>
+              <button data-src="assets/leaveops/team-attendance.webp" data-cap="Team board · 14-day check-in trend, late arrivals" aria-label="Team attendance"><img src="assets/leaveops/team-attendance.webp" alt="" loading="lazy"></button>
+              <button data-src="assets/leaveops/leave-requests.webp" data-cap="Approvals · working-day leave engine" aria-label="Leave requests"><img src="assets/leaveops/leave-requests.webp" alt="" loading="lazy"></button>
+              <button data-src="assets/leaveops/employees.webp" data-cap="Employee directory · invite, deactivate, revoke sessions" aria-label="Employees"><img src="assets/leaveops/employees.webp" alt="" loading="lazy"></button>
+              <button data-src="assets/leaveops/audit-log.webp" data-cap="Audit log · append-only security trail" aria-label="Audit log"><img src="assets/leaveops/audit-log.webp" alt="" loading="lazy"></button>
+            </div>
+          </div>
 
+          <div class="spot-body">
+            <span class="tag mono"><i class="fa-solid fa-briefcase"></i> Full-Stack · Indus Tech Internship · 2026</span>
+            <h3>LeaveOps <span class="spot-sub">Leave, attendance &amp; people ops.</span></h3>
+            <p>
+              An HR command center I built during my internship at Indus Tech and then took to Phase 2.
+              Invite-only accounts, server-timed attendance with late and half-day detection, a working-day leave engine
+              and an append-only audit log. I audited my own code and fixed every hole I found before calling it ready.
+            </p>
+            <ul class="spot-feats">
+              <li><i class="fa-solid fa-fingerprint"></i><div><b>Attendance</b><small>Punch in/out on server time, late &amp; half-day rules</small></div></li>
+              <li><i class="fa-solid fa-calendar-check"></i><div><b>Leave engine</b><small>7 leave types, weekends &amp; holidays excluded</small></div></li>
+              <li><i class="fa-solid fa-shield-halved"></i><div><b>Hardened security</b><small>httpOnly JWT, CSRF check, lockout, IDOR guards</small></div></li>
+              <li><i class="fa-solid fa-chart-column"></i><div><b>3D analytics</b><small>react-three-fiber charts, audit trail</small></div></li>
+            </ul>
+            <ul class="chips sm"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>MySQL</li><li>Alembic</li><li>Docker</li><li>nginx</li><li>Three.js</li></ul>
+            <div class="spot-cta">
+              <a class="btn btn-primary magnetic" href="https://github.com/inayat-engineer/Employee-leave-Management-System" target="_blank" rel="noopener"><i class="fab fa-github"></i> View Code</a>
+              <span class="spot-note mono"><i class="fa-solid fa-flask-vial"></i> 23 backend integration tests</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="projects">
           <article class="card tilt reveal" style="--accent:#00f5c4">
             <div class="card-media"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80" alt="Network monitoring" loading="lazy"></div>
             <div class="card-body">
