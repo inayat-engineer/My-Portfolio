@@ -52,7 +52,9 @@ Check out the live version of this portfolio here:
 |---|---|---|
 | 📱 | **Fully Responsive** | Mobile-first design that looks pixel-perfect on all screen sizes |
 | 🎨 | **Cyber / Dark UI** | Sleek dark theme with Glassmorphism effects, gradient accents, and glowing elements |
-| ✨ | **Scroll Animations** | Smooth, scroll-triggered animations powered by the AOS (Animate on Scroll) library |
+| 🌐 | **Interactive 3D Scene** | Three.js "network core": glowing nodes, live data packets, orbit rings and bloom, choreographed to scroll and mouse |
+| 🔮 | **3D Skill Sphere** | Drag-to-spin sphere of technologies |
+| ✨ | **Scroll Animations** | Scroll-triggered reveals, 3D tilt cards and magnetic buttons |
 | 📈 | **Dynamic Skill Bars** | Animated progress bars that come to life as you scroll into view |
 | 🃏 | **Interactive Project Cards** | Hover effects and clean layouts to showcase featured work |
 | ✉️ | **AJAX Contact Form** | Fully functional contact form via Formspree — no page reloads required |
@@ -68,9 +70,9 @@ Check out the live version of this portfolio here:
 <div align="center">
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![AOS](https://img.shields.io/badge/AOS-Animate_on_Scroll-14b8a6?style=for-the-badge)
 ![Font Awesome](https://img.shields.io/badge/Font_Awesome-528DD7?style=for-the-badge&logo=fontawesome&logoColor=white)
 ![Formspree](https://img.shields.io/badge/Formspree-Contact_Form-ff4081?style=for-the-badge)
 
@@ -79,12 +81,12 @@ Check out the live version of this portfolio here:
 | Technology | Purpose |
 |---|---|
 | **HTML5** | Semantic markup & page structure |
-| **Tailwind CSS** | Utility-first styling, responsive design & Glassmorphism effects |
+| **Three.js** | WebGL 3D background, post-processing bloom |
+| **CSS3** | Glassmorphism, responsive layout, animations |
 | **JavaScript** | Interactivity, form handling, navigation logic & animations |
-| **AOS Library** | Scroll-triggered entrance animations |
 | **Font Awesome** | Iconography throughout the UI |
 | **Formspree** | Backend-free AJAX contact form submissions |
-| **Google Fonts (Poppins)** | Clean, modern typography |
+| **Google Fonts (Space Grotesk, JetBrains Mono)** | Typography |
 
 ---
 
@@ -92,10 +94,13 @@ Check out the live version of this portfolio here:
 
 ```
 Portfolio/
-├── index.html          # Main HTML file (entire portfolio)
+├── index.html          # Page content
+├── css/style.css       # Styles
+├── js/scene.js         # Three.js 3D background
+├── js/main.js          # Interactions (nav, skill sphere, tilt, form)
+├── assets/             # Optimized images
 ├── main.py             # Python utility script
-├── portfolio.jpeg      # Profile / banner image
-├── resume.pdf          # Downloadable resume
+├── RESUME.pdf          # Downloadable resume
 ├── CNAME               # Custom domain configuration
 └── README.md           # You are here!
 ```
@@ -118,22 +123,13 @@ Getting this project up and running on your machine is simple — no build tools
    cd Portfolio
    ```
 
-3. **Open in your browser**
-
-   Simply open `index.html` in your favorite browser:
+3. **Start a local server** (the 3D scene uses ES modules, which browsers block on `file://`)
 
    ```bash
-   # macOS
-   open index.html
-
-   # Windows
-   start index.html
-
-   # Linux
-   xdg-open index.html
+   python3 -m http.server 8000
    ```
 
-   Or just drag-and-drop `index.html` into any browser window. That's it — no servers, no installs! 🎉
+   Then open http://localhost:8000 in your browser. No build step, no installs.
 
 ---
 
