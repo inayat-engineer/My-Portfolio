@@ -132,8 +132,7 @@
     // cursor glow
     const glow = $('.cursor-glow');
     addEventListener('pointermove', e => {
-      glow.style.left = e.clientX + 'px';
-      glow.style.top = e.clientY + 'px';
+      glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
     }, { passive: true });
   }
 

@@ -20,16 +20,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=space1">
 
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
       }
     }
   </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
 </head>
 
 <body>
@@ -44,7 +44,6 @@
   <!-- 3D background -->
   <canvas id="webgl" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
 
   <!-- Nav -->
@@ -382,7 +381,7 @@
     © <span id="year">2026</span> Inayat Ali · Computer Systems Engineer · Jamshoro, Sindh, Pakistan
   </footer>
 
-  <script type="module" src="js/scene.js"></script>
-  <script src="js/main.js" defer></script>
+  <script type="module" src="js/scene.js?v=space1"></script>
+  <script src="js/main.js?v=space1" defer></script>
 </body>
 </html>
