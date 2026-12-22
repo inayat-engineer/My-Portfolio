@@ -1,24 +1,14 @@
-<meta name="description" content="Inayat Ali  - Computer Systems Engineer passionate about AI, Data Science, and building cool things with code.">
-...
-<meta property="og:title" content="Inayat Ali  - AI & Data Science Enthusiast">
-<meta property="og:description" content="Computer Systems Engineer | Exploring Network Automation & Web Dev">
-<meta property="og:type" content="website">
-<title>Inayat Ali  | AI & Data Science Enthusiast</title><meta name="description" content="Computer Systems Engineer at MUET building real-world Python apps, network security tools, and AI-powered dashboards.">
-...
-<meta property="og:title" content="Inayat Ali | Python Developer & Systems Engineer">
-<meta property="og:description" content="Computer Systems Engineer at MUET building real-world Python apps, network security tools, and AI-powered dashboards.">
-<meta property="og:type" content="website">
-<title>Inayat Ali | Python Developer & Systems Engineer</title><div align="center">
+<div align="center">
 
 # 🌐 Inayat Ali  — Personal Portfolio
 
-![Portfolio Preview](portfolio.jpeg)
+![Portfolio Preview](portfolio.png)
 
 ### A modern, dark-themed personal portfolio website built to showcase my skills, projects, and professional journey.
 
 [![Live Demo](https://img.shields.io/badge/🌍_Live_Demo-inayatshar.me-14b8a6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://inayatshar.me)
 &nbsp;
-[![GitHub Stars](https://img.shields.io/github/stars/inayat-engineer/Portfolio?style=for-the-badge&color=3b82f6)](https://github.com/inayat-engineer/Portfolio/stargazers)
+[![GitHub Stars](https://img.shields.io/github/stars/inayat-engineer/My-Portfolio?style=for-the-badge&color=3b82f6)](https://github.com/inayat-engineer/My-Portfolio/stargazers)
 &nbsp;
 [![License](https://img.shields.io/badge/License-MIT-0ea5e9?style=for-the-badge)](LICENSE)
 
@@ -114,13 +104,13 @@ Getting this project up and running on your machine is simple — no build tools
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/inayat-engineer/Portfolio.git
+   git clone https://github.com/inayat-engineer/My-Portfolio.git
    ```
 
 2. **Navigate into the project folder**
 
    ```bash
-   cd Portfolio
+   cd My-Portfolio
    ```
 
 3. **Start a local server** (the 3D scene uses ES modules, which browsers block on `file://`)
@@ -139,9 +129,7 @@ Getting this project up and running on your machine is simple — no build tools
 
 | Desktop View | Mobile View |
 |---|---|
-| ![Desktop](https://via.placeholder.com/600x350/0f172a/14b8a6?text=Desktop+Preview) | ![Mobile](https://via.placeholder.com/250x450/0f172a/14b8a6?text=Mobile+Preview) |
-
-> 💡 *Replace the placeholder images above with actual screenshots of your portfolio.*
+| ![Desktop](assets/readme/desktop.webp) | ![Mobile](assets/readme/mobile.webp) |
 
 </div>
 
