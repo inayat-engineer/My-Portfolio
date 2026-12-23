@@ -81,7 +81,7 @@
   }
 
   /* ---------- typed roles ---------- */
-  const roles = ['Python Developer', 'Systems Engineer', 'Network Security Enthusiast', 'Full-Stack Builder', 'AR / VR Builder', 'AI / ML Learner'];
+  const roles = ['Python Developer', 'Systems Engineer', 'CEH Ethical Hacker', 'Full-Stack Builder', 'AR / VR Builder', 'AI / ML Learner'];
   function startTyping() {
     const el = $('#typed');
     if (reduceMotion) { el.textContent = roles[0]; return; }
