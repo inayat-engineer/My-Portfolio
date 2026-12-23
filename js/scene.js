@@ -82,7 +82,17 @@ const BAND_AXIS = new THREE.Vector3(-0.42, 0.86, 0.28).normalize(); // pole of t
 const axisGlsl = `vec3(${BAND_AXIS.toArray().map(n => n.toFixed(5)).join(',')})`;
 
 const canHalfFloat = renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float');
-const skyTex = bake(lowPower ? 1024 : 2048, lowPower ? 512 : 1024, /* glsl */`
+let texW = lowPower ? 1024 : 2048, texH = lowPower ? 512 : 1024;
+if (!lowPower) {
+  try {
+    const gl = renderer.getContext(), dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    if (dbg && /Intel|Mali|Adreno|PowerVR|SwiftShader/i.test(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)))
+      { texW = 1024; texH = 512; }
+  } catch {}
+  if (navigator.connection && (navigator.connection.saveData || /^(2g|slow-2g)$/.test(navigator.connection.effectiveType)))
+    { texW = 1024; texH = 512; }
+}
+const skyTex = bake(texW, texH, /* glsl */`
   vec3 q = vec3(fbm(d * 2.1), fbm(d * 2.1 + 5.2), fbm(d * 2.1 + 9.7));
   float clouds = fbm(d * 2.6 + q * 2.4);
   float fine = fbm(d * 7.0 + q * 3.0);
@@ -101,7 +111,7 @@ const skyTex = bake(lowPower ? 1024 : 2048, lowPower ? 512 : 1024, /* glsl */`
   gl_FragColor = vec4(col, 1.0);
 `, { type: canHalfFloat ? THREE.HalfFloatType : THREE.UnsignedByteType });
 
-const planetTex = bake(lowPower ? 1024 : 2048, lowPower ? 512 : 1024, /* glsl */`
+const planetTex = bake(texW, texH, /* glsl */`
   // gas giant: latitude bands, sheared and folded by turbulence
   vec3 s = d * vec3(1.6, 4.5, 1.6);
   float w1 = fbm(s + 2.0), w2 = fbm(s * 2.2 + w1 * 2.5);

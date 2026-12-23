@@ -4,6 +4,10 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canHover = matchMedia('(hover: hover)').matches;
 
+  document.head.appendChild(Object.assign(document.createElement('link'), {
+    rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css'
+  }));
+
   /* ---------- loader ---------- */
   document.body.classList.add('loading');
   const pctEl = $('#loader-pct');
@@ -24,7 +28,7 @@
     }, 250);
   }
   // If the 3D scene can't load (old browser / blocked CDN), don't trap the visitor
-  setTimeout(() => { window.__sceneReady = true; }, 4500);
+  setTimeout(() => { window.__sceneReady = true; }, 3500);
 
   /* ---------- year ---------- */
   $('#year').textContent = new Date().getFullYear();
